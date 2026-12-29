@@ -1,0 +1,17 @@
+class Solution:
+    def findErrorNums(self, nums: list[int]) -> list[int]:
+        n = len(nums)
+        count = [0] * (n + 1)
+
+        for num in nums:
+            count[num] += 1
+
+        duplicate = -1
+        missing = -1
+        for x in range(1, n + 1):
+            if count[x] == 2:
+                duplicate = x
+            elif count[x] == 0:
+                missing = x
+
+        return [duplicate, missing]
